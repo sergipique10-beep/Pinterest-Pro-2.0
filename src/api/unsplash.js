@@ -1,7 +1,5 @@
-
-const ACCESS_KEY = '5SGzaUpWvLOWj2f4BfE6O7vD-gIJPZjivRVf4m5lBdc';
-
-const BASE_URL = 'https://api.unsplash.com';
+const ACCESS_KEY = import.meta.env.VITE_UNSPLASH_ACCESS_KEY;
+const BASE_URL   = 'https://api.unsplash.com';
 
 async function apiFetch(endpoint) {
   const res = await fetch(`${BASE_URL}${endpoint}`, {
@@ -9,8 +7,8 @@ async function apiFetch(endpoint) {
   });
 
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.errors?.[0] ?? `Error ${res.status}`);
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.errors?.[0] ?? `Error ${res.status}`);
   }
 
   return res.json();

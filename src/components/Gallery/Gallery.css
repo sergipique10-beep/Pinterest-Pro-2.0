@@ -1,0 +1,40 @@
+/* Masonry via CSS columns — Pinterest style */
+.gallery {
+  column-count: 2;
+  column-gap: var(--gallery-gap);
+}
+
+/* Estado de carga / vacío / error: desactiva columnas y centra */
+.gallery--state {
+  column-count: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--gallery-state-min-h);
+}
+
+/* Responsive: más columnas según ancho de pantalla */
+@media (min-width: 480px) {
+  .gallery {
+    column-gap: var(--gallery-gap-lg);
+  }
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    column-count: 4;
+  }
+}
+
+@media (min-width: 1280px) {
+  .gallery {
+    column-count: 5;
+  }
+}
